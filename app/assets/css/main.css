@@ -1,0 +1,75 @@
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/500.css";
+@import "@fontsource/vazirmatn/600.css";
+@import "@fontsource/vazirmatn/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --color-paper: #f3efe6;
+  --color-ink: #1b2430;
+  --color-pine: #1b4f48;
+  --color-pine-dark: #123832;
+  --color-foam: #e5f0ec;
+  --color-card: #fffdf8;
+  --color-line: #ddd4c6;
+  --color-muted: #3d4652;
+  --color-danger: #8b2e2e;
+  --color-danger-bg: #f8ecea;
+  --color-warm: #f8efe4;
+  --color-cool: #e7eef0;
+  --color-steel: #e8ebe3;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 0;
+  z-index: 60;
+  transform: translateY(-150%);
+  border-radius: 999px;
+  background: white;
+  color: var(--color-ink);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: translateY(0.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
