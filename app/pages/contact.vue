@@ -8,7 +8,7 @@ useHead(computed(() => ({
 </script>
 
 <template>
-  <div class="pb-16">
+  <div class="bg-paper pb-24 text-ink">
     <PageIntro :title="copy.contact.title" :lede="copy.contact.lede" />
     <div class="mx-auto max-w-6xl px-4 py-8">
       <p class="mx-auto mb-6 max-w-2xl text-sm leading-relaxed text-muted">{{ copy.contact.area }}</p>

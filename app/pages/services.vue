@@ -15,7 +15,7 @@ const services = computed(() => serviceOrder.map(id => ({
 </script>
 
 <template>
-  <div class="pb-16">
+  <div class="bg-paper pb-24 text-ink">
     <PageIntro :title="copy.services.title" :lede="copy.services.lede" />
     <div class="mx-auto grid max-w-6xl gap-4 px-4 py-8 md:grid-cols-2">
       <ServiceCard

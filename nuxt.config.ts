@@ -13,7 +13,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'fa', dir: 'rtl' },
       meta: [
         { name: 'robots', content: 'noindex, nofollow' },
-        { name: 'theme-color', content: '#1b4f48' },
+        { name: 'theme-color', content: '#0B0A10' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },

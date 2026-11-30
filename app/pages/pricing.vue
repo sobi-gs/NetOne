@@ -8,7 +8,7 @@ useHead(computed(() => ({
 </script>
 
 <template>
-  <div class="pb-16">
+  <div class="bg-paper pb-24 text-ink">
     <PageIntro :title="copy.pricing.title" :lede="copy.pricing.lede" />
     <div class="mx-auto max-w-6xl px-4 py-8">
       <PricingTable />
