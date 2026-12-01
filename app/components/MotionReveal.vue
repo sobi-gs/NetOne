@@ -17,7 +17,7 @@ onMounted(() => {
       waiting.value = false
       observer.disconnect()
     }
-  }, { threshold: 0.16 })
+  }, { threshold: 0 })
   observer.observe(node)
   onUnmounted(() => observer.disconnect())
 })
