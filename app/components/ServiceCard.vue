@@ -11,7 +11,7 @@ defineProps<{
 </script>
 
 <template>
-  <article :id="anchor" class="flex h-full flex-col rounded-2xl border border-line bg-card p-5">
+  <article :id="anchor" class="flex h-full flex-col rounded-2xl border border-line bg-card p-5 transition-colors duration-200 hover:border-white/50 motion-reduce:transition-none">
     <component :is="headingLevel === 3 ? 'h3' : 'h2'" class="text-xl font-semibold text-ink">
       {{ title }}
     </component>

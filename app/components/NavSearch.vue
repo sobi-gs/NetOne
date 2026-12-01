@@ -30,7 +30,7 @@ onUnmounted(() => document.removeEventListener('click', onDocument))
   <div ref="root" class="relative">
     <button
       type="button"
-      class="grid size-10 place-items-center rounded-full text-ink hover:bg-paper"
+      class="grid size-10 place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-foam motion-reduce:transition-none"
       :aria-expanded="open"
       aria-controls="nav-search"
       :aria-label="copy.studio.searchLabel"
@@ -44,19 +44,19 @@ onUnmounted(() => document.removeEventListener('click', onDocument))
     <div
       v-if="open"
       id="nav-search"
-      class="absolute end-0 top-12 z-50 w-64 rounded-2xl border border-line bg-white p-3 text-ink shadow-xl"
+      class="absolute end-0 top-12 z-50 w-64 rounded-2xl border border-line bg-panel p-3 text-ink shadow-xl"
     >
       <label class="sr-only" for="page-search">{{ copy.studio.searchLabel }}</label>
       <input
         id="page-search"
         v-model="query"
         type="search"
-        class="min-h-10 w-full rounded-full border border-line px-3 text-sm"
+        class="min-h-10 w-full rounded-full border border-line bg-black px-3 text-sm text-ink"
         :placeholder="copy.studio.searchPlaceholder"
       >
       <ul class="mt-2">
         <li v-for="page in matches" :key="page.to">
-          <NuxtLink class="block rounded-xl px-3 py-2 text-sm hover:bg-paper" :to="page.to" @click="open = false">
+          <NuxtLink class="block min-h-11 rounded-xl px-3 py-2 text-sm hover:bg-foam" :to="page.to" @click="open = false">
             {{ page.label }}
           </NuxtLink>
         </li>

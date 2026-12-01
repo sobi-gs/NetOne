@@ -16,7 +16,8 @@ const samples = computed(() => portfolioOrder.map(id => ({
 
 <template>
   <div class="bg-paper pb-24 text-ink">
-    <PageIntro :title="copy.portfolio.title" :lede="copy.portfolio.lede" />
+    <PageIntro :kicker="copy.brand.sample" :title="copy.portfolio.title" :lede="copy.portfolio.lede" />
+    <MotionReveal>
     <div class="mx-auto grid max-w-6xl gap-4 px-4 py-8 lg:grid-cols-3">
       <PortfolioCard
         v-for="sample in samples"
@@ -33,5 +34,6 @@ const samples = computed(() => portfolioOrder.map(id => ({
         :locale="locale"
       />
     </div>
+    </MotionReveal>
   </div>
 </template>

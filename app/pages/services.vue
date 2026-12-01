@@ -16,7 +16,8 @@ const services = computed(() => serviceOrder.map(id => ({
 
 <template>
   <div class="bg-paper pb-24 text-ink">
-    <PageIntro :title="copy.services.title" :lede="copy.services.lede" />
+    <PageIntro :kicker="copy.brand.sample" :title="copy.services.title" :lede="copy.services.lede" />
+    <MotionReveal>
     <div class="mx-auto grid max-w-6xl gap-4 px-4 py-8 md:grid-cols-2">
       <ServiceCard
         v-for="service in services"
@@ -27,5 +28,6 @@ const services = computed(() => serviceOrder.map(id => ({
         :points="service.points"
       />
     </div>
+    </MotionReveal>
   </div>
 </template>

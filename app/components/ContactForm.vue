@@ -63,7 +63,9 @@ async function onSubmit() {
     >
       <p class="text-sm font-semibold text-danger">{{ copy.contact.fix }}</p>
       <ul class="mt-2 list-disc ps-5 text-sm text-danger">
-        <li v-for="item in summaryItems" :key="item.field">{{ item.message }}</li>
+        <li v-for="item in summaryItems" :key="item.field">
+          <a class="underline underline-offset-2" :href="`#contact-${item.field}`">{{ item.message }}</a>
+        </li>
       </ul>
     </div>
     <p
@@ -168,7 +170,7 @@ async function onSubmit() {
         />
         <p v-if="errors.message" id="contact-message-error" class="mt-1 text-sm text-danger">{{ errorText('message') }}</p>
       </div>
-      <button type="submit" class="min-h-11 w-fit rounded-full bg-pine px-5 text-sm font-semibold text-white hover:bg-pine-dark">
+      <button type="submit" class="btn-solid">
         {{ copy.contact.submit }}
       </button>
     </div>

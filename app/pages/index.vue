@@ -13,90 +13,96 @@ const cards = computed(() => serviceOrder.slice(0, 3).map(id => copy.value.servi
 
 <template>
   <div>
-    <section class="relative overflow-hidden px-4 pb-24 pt-16">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(ellipse_at_top,rgba(59,130,246,0.35),rgba(139,92,246,0.18)_42%,transparent_70%)]" />
-      <div class="relative mx-auto max-w-4xl text-center">
-        <p class="inline-flex rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-lavender">
-          {{ copy.brand.sample }}
-        </p>
-        <h1 class="text-aurora mx-auto mt-6 max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">
-          {{ copy.home.line }}
-        </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-lavender">
-          {{ copy.home.intro }}
-        </p>
+    <section class="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:pt-16">
+      <p class="text-xs font-semibold tracking-wide text-muted">{{ copy.brand.sample }}</p>
+      <h1 class="font-display mt-4 max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl">
+        {{ copy.home.line }}
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{{ copy.home.intro }}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <NuxtLink to="/services" class="btn-solid">{{ copy.home.servicesLink }}</NuxtLink>
+        <NuxtLink to="/portfolio" class="btn-line">{{ copy.home.seeSamples }}</NuxtLink>
+        <NuxtLink to="/pricing" class="btn-line">{{ copy.home.seePrices }}</NuxtLink>
       </div>
     </section>
 
-    <section class="mx-auto grid max-w-5xl items-center gap-12 px-4 py-24 lg:grid-cols-2">
-      <div class="flex justify-center">
-        <div class="glow-ring" role="img" :aria-label="copy.studio.expectTitle" />
-      </div>
-      <div class="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
-        <h2 class="text-2xl font-semibold text-white">{{ copy.studio.expectTitle }}</h2>
-        <p class="mt-3 text-sm leading-relaxed text-lavender">{{ copy.studio.expectLede }}</p>
-        <ul class="mt-6 flex flex-col gap-4">
-          <li v-for="item in copy.studio.checklist" :key="item.title">
+    <MotionReveal>
+      <section class="mx-auto grid max-w-6xl gap-4 px-4 py-12 md:grid-cols-3" :aria-label="copy.home.stepsTitle">
+        <div class="md:col-span-3">
+          <h2 class="font-display text-2xl font-semibold text-white">{{ copy.home.stepsTitle }}</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{{ copy.home.stepsLede }}</p>
+        </div>
+        <article
+          v-for="(step, index) in copy.home.steps"
+          :key="step.title"
+          class="rounded-2xl border border-line bg-card p-5"
+        >
+          <p class="text-xs font-semibold text-muted">0{{ index + 1 }}</p>
+          <h3 class="font-display mt-3 text-xl font-semibold text-white">{{ step.title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{{ step.text }}</p>
+        </article>
+      </section>
+    </MotionReveal>
+
+    <MotionReveal>
+      <section class="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-2">
+        <div>
+          <h2 class="font-display text-2xl font-semibold text-white">{{ copy.studio.expectTitle }}</h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted">{{ copy.studio.expectLede }}</p>
+        </div>
+        <ul class="flex flex-col gap-4">
+          <li v-for="item in copy.studio.checklist" :key="item.title" class="border-s border-line ps-4">
             <p class="text-sm font-semibold text-white">{{ item.title }}</p>
-            <p class="mt-1 text-sm leading-relaxed text-lavender">{{ item.text }}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{{ item.text }}</p>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
+    </MotionReveal>
 
-    <section class="mx-auto max-w-5xl px-4 py-12" :aria-label="copy.studio.playbookTitle">
-      <h2 class="sr-only">{{ copy.studio.playbookTitle }}</h2>
-      <article
-        v-for="(card, index) in copy.studio.playbook"
-        :key="card.tag"
-        class="sticky mb-6 rounded-3xl border border-white/10 bg-[#17151f]/80 p-8 shadow-2xl backdrop-blur"
-        :style="{ top: `${7 + index * 1.25}rem` }"
-      >
-        <p class="inline-flex rounded-full border border-white/15 px-3 py-1 text-xs text-lavender">{{ card.tag }}</p>
-        <h3 class="mt-4 text-2xl font-semibold text-white">{{ card.title }}</h3>
-        <p class="mt-3 max-w-xl text-base leading-relaxed text-lavender">{{ card.text }}</p>
-      </article>
-      <div class="h-24" />
-    </section>
+    <MotionReveal>
+      <section class="mx-auto max-w-6xl px-4 py-12" :aria-label="copy.studio.playbookTitle">
+        <h2 class="font-display text-2xl font-semibold text-white">{{ copy.studio.playbookTitle }}</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <article v-for="card in copy.studio.playbook" :key="card.tag" class="rounded-2xl border border-line bg-card p-5">
+            <p class="text-xs font-semibold text-muted">{{ card.tag }}</p>
+            <h3 class="font-display mt-3 text-xl font-semibold text-white">{{ card.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{{ card.text }}</p>
+          </article>
+        </div>
+      </section>
+    </MotionReveal>
 
-    <section class="px-4 py-28 text-center">
-      <p class="inline-flex rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-lavender">
-        {{ copy.studio.momentumKicker }}
-      </p>
-      <h2 class="text-aurora mx-auto mt-6 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">
-        {{ copy.studio.momentumTitle }}
-      </h2>
-      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-lavender">
-        {{ copy.studio.momentumLede }}
-      </p>
-    </section>
-
-    <section class="bg-paper px-4 py-24 text-ink">
-      <div class="mx-auto max-w-5xl text-center">
-        <p class="inline-flex rounded-full bg-white px-3 py-1 text-xs font-medium text-muted shadow-sm">
-          {{ copy.studio.gridKicker }}
-        </p>
-        <h2 class="mt-5 text-4xl font-semibold">
-          <span class="text-aurora">{{ copy.studio.gridTitle }}</span>
+    <MotionReveal>
+      <section class="mx-auto max-w-6xl px-4 py-12">
+        <p class="text-xs font-semibold tracking-wide text-muted">{{ copy.studio.momentumKicker }}</p>
+        <h2 class="font-display mt-3 max-w-3xl text-3xl font-semibold leading-tight text-white sm:text-4xl">
+          {{ copy.studio.momentumTitle }}
         </h2>
-        <div class="mt-12 grid gap-4 text-start md:grid-cols-3">
-          <article v-for="card in cards" :key="card.title" class="rounded-3xl bg-white p-6 text-start shadow-sm">
-            <h3 class="text-xl font-semibold text-ink">{{ card.title }}</h3>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">{{ copy.studio.momentumLede }}</p>
+      </section>
+    </MotionReveal>
+
+    <MotionReveal>
+      <section class="mx-auto max-w-6xl px-4 py-12">
+        <p class="text-xs font-semibold tracking-wide text-muted">{{ copy.studio.gridKicker }}</p>
+        <h2 class="font-display mt-3 text-3xl font-semibold text-white">{{ copy.studio.gridTitle }}</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <article v-for="card in cards" :key="card.title" class="rounded-2xl border border-line bg-card p-5">
+            <h3 class="font-display text-xl font-semibold text-white">{{ card.title }}</h3>
             <p class="mt-3 text-sm leading-relaxed text-muted">{{ card.summary }}</p>
           </article>
         </div>
-      </div>
-    </section>
+        <NuxtLink to="/services" class="btn-line mt-6">{{ copy.home.servicesLink }}</NuxtLink>
+      </section>
+    </MotionReveal>
 
-    <section class="bg-paper px-4 pb-28 text-center text-ink">
-      <p class="text-aurora text-sm font-semibold">{{ copy.studio.ctaKicker }}</p>
-      <h2 class="mx-auto mt-4 max-w-3xl text-4xl font-semibold leading-tight">
+    <section class="mx-auto max-w-6xl px-4 py-16">
+      <p class="text-xs font-semibold tracking-wide text-muted">{{ copy.studio.ctaKicker }}</p>
+      <h2 class="font-display mt-3 max-w-3xl text-3xl font-semibold leading-tight text-white">
         {{ copy.studio.ctaTitle }}
       </h2>
-      <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">{{ copy.studio.ctaLede }}</p>
-      <NuxtLink to="/contact" class="mt-8 inline-flex min-h-11 items-center rounded-full bg-blue px-6 text-sm font-semibold text-white hover:bg-blue-deep">
-        {{ copy.studio.talk }}
-      </NuxtLink>
+      <p class="mt-4 max-w-xl text-base leading-relaxed text-muted">{{ copy.studio.ctaLede }}</p>
+      <NuxtLink to="/contact" class="btn-solid mt-8">{{ copy.studio.talk }}</NuxtLink>
     </section>
   </div>
 </template>

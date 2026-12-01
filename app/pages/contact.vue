@@ -9,10 +9,12 @@ useHead(computed(() => ({
 
 <template>
   <div class="bg-paper pb-24 text-ink">
-    <PageIntro :title="copy.contact.title" :lede="copy.contact.lede" />
-    <div class="mx-auto max-w-6xl px-4 py-8">
-      <p class="mx-auto mb-6 max-w-2xl text-sm leading-relaxed text-muted">{{ copy.contact.area }}</p>
-      <ContactForm />
-    </div>
+    <PageIntro :kicker="copy.brand.sample" :title="copy.contact.title" :lede="copy.contact.lede" />
+    <MotionReveal>
+      <div class="mx-auto max-w-6xl px-4 py-8">
+        <p class="mx-auto mb-6 max-w-2xl text-sm leading-relaxed text-muted">{{ copy.contact.area }}</p>
+        <ContactForm />
+      </div>
+    </MotionReveal>
   </div>
 </template>

@@ -4,14 +4,14 @@ const { locale, copy, setLocale } = useLocale()
 
 <template>
   <div
-    class="inline-flex rounded-full border border-ink/10 bg-paper p-0.5"
+    class="inline-flex rounded-full border border-line bg-panel p-0.5"
     role="group"
     :aria-label="copy.language.label"
   >
     <button
       type="button"
-      class="min-h-9 rounded-full px-2.5 text-xs font-semibold"
-      :class="locale === 'fa' ? 'bg-blue text-white' : 'text-ink'"
+      class="min-h-9 rounded-full px-2.5 text-xs font-semibold transition-colors duration-200 motion-reduce:transition-none"
+      :class="locale === 'fa' ? 'bg-white text-black' : 'text-muted hover:text-white'"
       :aria-pressed="locale === 'fa'"
       @click="setLocale('fa')"
     >
@@ -19,8 +19,8 @@ const { locale, copy, setLocale } = useLocale()
     </button>
     <button
       type="button"
-      class="min-h-9 rounded-full px-2.5 text-xs font-semibold"
-      :class="locale === 'en' ? 'bg-blue text-white' : 'text-ink'"
+      class="min-h-9 rounded-full px-2.5 text-xs font-semibold transition-colors duration-200 motion-reduce:transition-none"
+      :class="locale === 'en' ? 'bg-white text-black' : 'text-muted hover:text-white'"
       :aria-pressed="locale === 'en'"
       @click="setLocale('en')"
     >

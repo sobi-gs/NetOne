@@ -18,6 +18,9 @@ logs
 .fleet
 .idea
 
+# Local design-tool install
+.cursor
+
 # Local env files
 .env
 .env.*

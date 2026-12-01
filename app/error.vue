@@ -15,12 +15,12 @@ function goHome() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-night text-white">
-    <main id="main" class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-4 py-16">
-      <p class="text-sm font-semibold text-pine">{{ error.statusCode }}</p>
-      <h1 class="mt-3 text-3xl font-semibold text-ink">{{ copy.error.title }}</h1>
-      <p class="mt-4 text-lg leading-relaxed text-lavender">{{ copy.error.lede }}</p>
-      <button type="button" class="mt-8 min-h-11 w-fit rounded-full bg-blue px-5 text-sm font-semibold text-white" @click="goHome">
+  <div class="min-h-dvh bg-black text-ink">
+    <main id="main" class="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center px-4 py-16">
+      <p class="text-sm font-semibold text-muted">{{ error.statusCode }}</p>
+      <h1 class="font-display mt-3 text-3xl font-semibold text-white">{{ copy.error.title }}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-muted">{{ copy.error.lede }}</p>
+      <button type="button" class="btn-solid mt-8 w-fit" @click="goHome">
         {{ copy.error.home }}
       </button>
     </main>

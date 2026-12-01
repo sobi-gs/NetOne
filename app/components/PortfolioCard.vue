@@ -26,7 +26,7 @@ const frameClass = computed(() => {
 </script>
 
 <template>
-  <article :id="anchor" class="flex h-full flex-col rounded-2xl border border-line bg-card p-5">
+  <article :id="anchor" class="flex h-full flex-col rounded-2xl border border-line bg-card p-5 transition-colors duration-200 hover:border-white/50 motion-reduce:transition-none">
     <p class="inline-flex w-fit rounded-full bg-foam px-3 py-1 text-xs font-semibold text-pine-dark">
       {{ disclaimer }}
     </p>

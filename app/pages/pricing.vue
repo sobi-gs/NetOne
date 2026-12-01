@@ -9,9 +9,11 @@ useHead(computed(() => ({
 
 <template>
   <div class="bg-paper pb-24 text-ink">
-    <PageIntro :title="copy.pricing.title" :lede="copy.pricing.lede" />
-    <div class="mx-auto max-w-6xl px-4 py-8">
-      <PricingTable />
-    </div>
+    <PageIntro :kicker="copy.brand.sample" :title="copy.pricing.title" :lede="copy.pricing.lede" />
+    <MotionReveal>
+      <div class="mx-auto max-w-6xl px-4 py-8">
+        <PricingTable />
+      </div>
+    </MotionReveal>
   </div>
 </template>

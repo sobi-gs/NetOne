@@ -1,14 +1,13 @@
 <script setup lang="ts">
-const emit = defineEmits<{ navigate: [] }>()
-
 const { copy } = useLocale()
 const route = useRoute()
 
 const links = computed(() => [
+  { to: '/', label: copy.value.nav.home },
   { to: '/services', label: copy.value.nav.services },
   { to: '/portfolio', label: copy.value.nav.portfolio },
   { to: '/pricing', label: copy.value.nav.pricing },
-  { to: '/', label: copy.value.nav.home },
+  { to: '/contact', label: copy.value.nav.contact },
 ])
 
 function current(path: string) {
@@ -17,21 +16,15 @@ function current(path: string) {
 </script>
 
 <template>
-  <ul class="flex flex-col gap-1 lg:flex-row lg:items-center">
+  <ul class="flex items-center gap-1">
     <li v-for="link in links" :key="link.to">
       <NuxtLink
         :to="link.to"
-        class="block rounded-full px-3 py-2 text-sm font-medium text-ink/80 hover:text-ink"
-        :class="current(link.to) ? 'text-ink' : ''"
+        class="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-semibold transition-colors duration-200 motion-reduce:transition-none"
+        :class="current(link.to) ? 'bg-white text-black' : 'text-muted hover:text-white'"
         :aria-current="current(link.to) ? 'page' : undefined"
-        @click="emit('navigate')"
       >
-        <span
-          class="inline-block"
-          :class="current(link.to) ? 'bg-gradient-to-r from-blue via-violet to-orange bg-[length:100%_2px] bg-bottom bg-no-repeat pb-0.5' : ''"
-        >
-          {{ link.label }}
-        </span>
+        {{ link.label }}
       </NuxtLink>
     </li>
   </ul>
